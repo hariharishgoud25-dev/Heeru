@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<title>Proposal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial, sans-serif;
+  background:pink;
+  height:100vh;
+  margin:0;
+  overflow:hidden;
+}
+h1{margin-top:60px;font-size:26px;}
+button{
+  font-size:20px;
+  padding:12px 30px;
+  border-radius:12px;
+  cursor:pointer;
+}
+#yes{
+  background:red;
+  color:white;
+  border:none;
+  display:none;
+}
+#no{
+  background:white;
+  position:absolute;
+}
+#tease{
+  position:absolute;
+  display:none;
+  font-size:18px;
+  color:#6b0033;
+}
+#questionBox{
+  display:none;
+  margin-top:30px;
+}
+input{
+  padding:10px;
+  font-size:16px;
+  border-radius:8px;
+  border:1px solid #aaa;
+}
+#msg{
+  margin-top:25px;
+  font-size:24px;
+  color:darkred;
+  font-weight:bold;
+}
+.heart{
+  position:fixed;
+  bottom:0;
+  font-size:24px;
+  animation:fly 4s linear infinite;
+}
+@keyframes fly{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-100vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>నన్ను పెళ్లి చేసుకుంటావా హిరణ్య?</h1>
+
+<button id="yes" onclick="yesClick()">అవును ❤️</button>
+<button id="no">లేదు 😜</button>
+
+<div id="tease"></div>
+
+<div id="questionBox">
+  <p><b>ప్రశ్న 😏</b></p>
+  <p>నీ పేరు ఏంటి?</p>
+  <input type="text" id="answer" placeholder="ఇక్కడ టైప్ చేయి">
+  <br><br>
+  <button onclick="checkAnswer()">Submit</button>
+</div>
+
+<div id="msg"></div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const tease = document.getElementById("tease");
+const qBox = document.getElementById("questionBox");
+const msg = document.getElementById("msg");
+
+let clicks = 0;
+
+function moveNo(){
+  clicks++;
+
+  if(clicks >= 5){
+    noBtn.style.display = "none";
+    tease.style.display = "none";
+    qBox.style.display = "block";
+    return;
+  }
+
+  const x = Math.random()*(window.innerWidth-120);
+  const y = Math.random()*(window.innerHeight-120);
+  noBtn.style.left=x+"px";
+  noBtn.style.top=y+"px";
+
+  if(clicks===1) tease.innerText="దగ్గరికి రాకు 😝";
+  if(clicks===2) tease.innerText="నన్ను పట్టుకో 🤭";
+  if(clicks===3) tease.innerText="నేను దొరకను 😜";
+  if(clicks===4) tease.innerText="నన్ను వదలవా 😩";
+
+  tease.style.display="block";
+  tease.style.left=(x+10)+"px";
+  tease.style.top=(y-30)+"px";
+  setTimeout(()=>tease.style.display="none",1200);
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+
+function checkAnswer(){
+  const ans = document.getElementById("answer").value.trim().toLowerCase();
+
+  if(ans === "heeru goud"){
+    msg.innerText = "Congratulations 😍 NUV geluchukunnav muramura 😋";
+    qBox.style.display = "none";
+    yesBtn.style.display = "inline-block";
+  }
+  else if(ans === "srujana"){
+    msg.innerText = "నీకు ఇష్టం లేదు పప్పు 😜\nNUV చెప్పింది తప్పు";
+  }
+  else{
+    msg.innerText = "అయ్యో 😅 NUV చెప్పింది తప్పు";
+  }
+}
+
+function yesClick(){
+  msg.innerText = "Love u  Heeru Goud ❤️";
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerText="♥";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },300);
+}
+</script>
+
+</body>
+</html>
